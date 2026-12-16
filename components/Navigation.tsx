@@ -60,7 +60,18 @@ export function Navigation() {
 
   function scrollTo(id: string) {
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    else router.push(`/${currentLocale}#${id}`);
+  }
+
+  function goTo(link: { id: string; href?: string }) {
+    if (link.href) {
+      setMenuOpen(false);
+      router.push(`/${currentLocale}${link.href}`);
+    } else {
+      scrollTo(link.id);
+    }
   }
 
   function openProfilesMenu() {
@@ -89,11 +100,12 @@ export function Navigation() {
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true }));
   }
 
-  const navLinks = [
+  const navLinks: { label: string; id: string; href?: string }[] = [
     { label: "Perfiles", id: "perfiles" },
     { label: "Sobre Mí", id: "sobre-mi" },
     { label: "Casos", id: "casos" },
     { label: "Proyectos", id: "projects" },
+    { label: "Dashboards", id: "dashboards", href: "/perfiles/bi/dashboards" },
     { label: "Experiencia", id: "experience" },
     { label: "Contacto", id: "contact" },
   ];
@@ -139,7 +151,9 @@ export function Navigation() {
         {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.id;
+            const isActive = link.href
+              ? pathname.startsWith(`/${currentLocale}${link.href}`)
+              : activeSection === link.id;
 
             if (link.id === "perfiles") {
               return (
@@ -257,7 +271,8 @@ export function Navigation() {
             return (
               <button
                 key={link.id}
-                onClick={() => scrollTo(link.id)}
+                onClick={() => goTo(link)}
+                aria-current={isActive && link.href ? "page" : undefined}
                 className="relative text-sm font-medium transition-colors duration-200"
                 style={{
                   color: isActive ? "#F0F4FB" : "#8D9AB3",
@@ -439,7 +454,7 @@ export function Navigation() {
                 return (
                   <button
                     key={link.id}
-                    onClick={() => scrollTo(link.id)}
+                    onClick={() => goTo(link)}
                     className="text-left px-3 py-3 rounded-lg text-sm font-medium transition-colors duration-200"
                     style={{ color: "#C5CFE2" }}
                     onMouseEnter={(e) => {

@@ -1003,6 +1003,51 @@ export const DASHBOARDS: Dashboard[] = [
   },
 ];
 
+/** Tableros web (no Power BI). El resto de la galería es Power BI. */
+const WEB_IDS = new Set([
+  "yerba-mate",
+  "tienda-mia",
+  "energia-eeuu",
+  "plataforma-economica",
+  "agrojuntos",
+  "atlas-pba",
+]);
+
+export type DashboardKind = "powerbi" | "web";
+
+export function dashboardKind(d: Dashboard): DashboardKind {
+  return WEB_IDS.has(d.id) ? "web" : "powerbi";
+}
+
+/**
+ * Orden de la galería: lo más vendible primero. El número de cada tablero
+ * no cambia; solo el lugar donde aparece.
+ */
+const DISPLAY_ORDER = [
+  "coca-cola",
+  "energia-eeuu",
+  "ypf",
+  "plataforma-economica",
+  "agrojuntos",
+  "yerba-mate",
+  "atlas-pba",
+  "exportaciones",
+  "ingresos-tarjeta",
+  "puntualidad-eeuu",
+  "brasil-balotaje",
+  "california-gobernador",
+  "espana-29n",
+  "ecuador-29n",
+  "tienda-mia",
+];
+
+export const DASHBOARDS_ORDERED: Dashboard[] = [
+  ...DISPLAY_ORDER.map((id) => DASHBOARDS.find((d) => d.id === id)).filter(
+    (d): d is Dashboard => Boolean(d),
+  ),
+  ...DASHBOARDS.filter((d) => !DISPLAY_ORDER.includes(d.id)),
+];
+
 /** Los que se muestran como adelanto en /perfiles/bi */
 export const FEATURED_DASHBOARD_IDS = [
   "yerba-mate",

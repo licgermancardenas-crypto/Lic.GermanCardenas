@@ -6,8 +6,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Maximize2, X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import {
-  DASHBOARDS,
+  DASHBOARDS_ORDERED,
+  dashboardKind,
   dashboardLocale,
+  type DashboardKind,
   type DashboardShot,
 } from "@/lib/bi-dashboards";
 import { capturaVisibleEnVeda } from "@/lib/veda";
@@ -21,13 +23,17 @@ type FlatShot = DashboardShot & { dashboard: string };
  * Todas las capturas en una lista plana para poder navegar el lightbox
  * de punta a punta con las flechas.
  */
-function visibles(veda: boolean) {
-  if (!veda) return DASHBOARDS;
-  return DASHBOARDS.map((d) => ({ ...d, shots: d.shots.filter((s) => capturaVisibleEnVeda(d.id, s.src)) }));
+type Filtro = "todos" | DashboardKind;
+
+function visibles(veda: boolean, filtro: Filtro = "todos") {
+  const lista =
+    filtro === "todos" ? DASHBOARDS_ORDERED : DASHBOARDS_ORDERED.filter((d) => dashboardKind(d) === filtro);
+  if (!veda) return lista;
+  return lista.map((d) => ({ ...d, shots: d.shots.filter((s) => capturaVisibleEnVeda(d.id, s.src)) }));
 }
 
-function flatten(locale: "es" | "en", veda: boolean): FlatShot[] {
-  return visibles(veda).flatMap((d) =>
+function flatten(locale: "es" | "en", veda: boolean, filtro: Filtro): FlatShot[] {
+  return visibles(veda, filtro).flatMap((d) =>
     d.shots.map((s) => ({ ...s, dashboard: d.name[locale] })),
   );
 }
@@ -169,8 +175,23 @@ function Lightbox({
 
 export function BiDashboardGallery({ locale, veda = false }: { locale: string; veda?: boolean }) {
   const lang = dashboardLocale(locale);
-  const shots = flatten(lang, veda);
+  const [filtro, setFiltro] = useState<Filtro>("todos");
+  const shots = flatten(lang, veda, filtro);
   const [lbIdx, setLbIdx] = useState<number | null>(null);
+
+  const opciones: { id: Filtro; label: string; n: number }[] = [
+    { id: "todos", label: lang === "en" ? "All" : "Todos", n: DASHBOARDS_ORDERED.length },
+    {
+      id: "powerbi",
+      label: "Power BI",
+      n: DASHBOARDS_ORDERED.filter((d) => dashboardKind(d) === "powerbi").length,
+    },
+    {
+      id: "web",
+      label: "Web",
+      n: DASHBOARDS_ORDERED.filter((d) => dashboardKind(d) === "web").length,
+    },
+  ];
 
   const prev = useCallback(
     () => setLbIdx((i) => (i === null ? i : (i - 1 + shots.length) % shots.length)),
@@ -185,7 +206,41 @@ export function BiDashboardGallery({ locale, veda = false }: { locale: string; v
 
   return (
     <>
-      {visibles(veda).map((d, di) => (
+      <div
+        role="group"
+        aria-label={lang === "en" ? "Filter dashboards" : "Filtrar tableros"}
+        className="flex flex-wrap gap-2 mb-10"
+      >
+        {opciones.map((o) => {
+          const activo = filtro === o.id;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={activo}
+              onClick={() => {
+                setFiltro(o.id);
+                setLbIdx(null);
+              }}
+              className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full transition-colors"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "12px",
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                border: `1px solid ${activo ? EMERALD : "rgba(255,255,255,0.14)"}`,
+                background: activo ? "rgba(16,185,129,0.12)" : "transparent",
+                color: activo ? EMERALD : "rgba(255,255,255,0.6)",
+              }}
+            >
+              {o.label}
+              <span style={{ opacity: 0.6 }}>{o.n}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {visibles(veda, filtro).map((d, di) => (
         <section
           key={d.id}
           id={d.id}

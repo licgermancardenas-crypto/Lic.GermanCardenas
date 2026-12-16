@@ -116,6 +116,15 @@ export function CommandPalette() {
     }));
     const actions: Command[] = [
       {
+        id: "a-dashboards",
+        group: "actions",
+        label: "Dashboards",
+        description: lang === "en" ? "Power BI and web dashboard gallery" : "Galería de tableros Power BI y web",
+        keywords: "dashboards tableros power bi web galeria gallery",
+        icon: <span className="font-mono text-xs">BI</span>,
+        run: () => router.push(`/${lang}/perfiles/bi/dashboards`),
+      },
+      {
         id: "a-cv",
         group: "actions",
         label: t.cv,
