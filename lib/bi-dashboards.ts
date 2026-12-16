@@ -19,6 +19,8 @@ export type Dashboard = {
   dataSource: "public" | "client" | "synthetic";
   period: string;
   tags: string[];
+  /** Sitio en vivo, si es público */
+  url?: string;
   shots: DashboardShot[];
 };
 
@@ -718,6 +720,283 @@ export const DASHBOARDS: Dashboard[] = [
         caption: {
           es: "Marketing — el ROAS incremental invierte el ranking: el canal con más presupuesto es el menos eficiente",
           en: "Marketing — incremental ROAS flips the ranking: the biggest-budget channel is the least efficient",
+        },
+      },
+    ],
+  },
+  {
+    id: "coca-cola",
+    number: "17",
+    name: {
+      es: "The Coca-Cola Company · Tablero financiero",
+      en: "The Coca-Cola Company · Financial dashboard",
+    },
+    tagline: {
+      es: "Informe trimestral de una empresa que cotiza en bolsa, armado desde los 10-Q y 10-K que presenta ante la SEC (XBRL de EDGAR) y precios de mercado: estados de resultados, balance y flujo de efectivo 2019–2026, segmentos con mapa, caja, deuda y valuación por cuatro métodos contra el precio de mercado. Un pipeline en Python genera el proyecto Power BI completo (PBIP) y un texto que se reescribe solo con cada filtro. Análisis independiente: Coca-Cola y su logo son marcas de The Coca-Cola Company.",
+      en: "Quarterly report for a listed company, built from its SEC 10-Q and 10-K filings (EDGAR XBRL) and market prices: income statement, balance sheet and cash flow 2019–2026, segments on a map, cash, debt and valuation by four methods against the market price. A Python pipeline generates the whole Power BI project (PBIP) and a summary that rewrites itself with every filter. Independent analysis: Coca-Cola and its logo are trademarks of The Coca-Cola Company.",
+    },
+    dataSource: "public",
+    period: "2019–2026",
+    tags: ["Power BI", "PBIP generado por código", "SEC EDGAR · XBRL", "Valuación"],
+    shots: [
+      {
+        src: "/perfiles/bi/dashboards/ko-resumen.jpg",
+        width: 1600,
+        height: 1018,
+        caption: {
+          es: "Resumen — 3T26: ingresos de US$ 13,4 mil M (+7,4% interanual) y margen operativo de 33,4%",
+          en: "Summary — Q3 2026: revenue of US$ 13.4 B (+7.4% year on year) and a 33.4% operating margin",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/ko-resultados.jpg",
+        width: 1600,
+        height: 1342,
+        caption: {
+          es: "Estado de resultados — trimestre por trimestre, con la cascada del ingreso al resultado neto",
+          en: "Income statement — quarter by quarter, with the waterfall from revenue to net income",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/ko-segmentos.jpg",
+        width: 1600,
+        height: 1018,
+        caption: {
+          es: "Segmentos y mapa — peso de cada región y recorrido animado de margen contra crecimiento",
+          en: "Segments and map — each region's share and an animated path of margin against growth",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/ko-caja.jpg",
+        width: 1600,
+        height: 1018,
+        caption: {
+          es: "Caja, deuda y valuación — flujo libre, apalancamiento, vencimientos y valor por acción según cuatro métodos y el precio de mercado",
+          en: "Cash, debt and valuation — free cash flow, leverage, maturities and value per share by four methods and the market price",
+        },
+      },
+    ],
+  },
+  {
+    id: "energia-eeuu",
+    number: "18",
+    name: {
+      es: "Pulso Energético de EE. UU. · Petróleo y gas",
+      en: "U.S. Energy Pulse · Oil and gas",
+    },
+    tagline: {
+      es: "Precios, inventarios, producción, consumo y la red de petróleo y gas de EE. UU. con datos oficiales de la EIA, actualizados todos los días. Pipeline medallón (Bronze → Silver → Gold) en GitHub Actions, sitio web de 14 páginas con mapas y una planta en 3D, y la especificación de un informe Power BI sobre Microsoft Fabric con 55 medidas DAX. El análisis de rezago se presenta como lo que es: descriptivo, no causal (r = 0,36 a un mes con toda la historia; 0,20 a siete meses sin la pandemia).",
+      en: "Prices, inventories, production, consumption and the U.S. oil and gas network from official EIA data, refreshed every day. A medallion pipeline (Bronze → Silver → Gold) on GitHub Actions, a 14-page website with maps and a 3D plant, and the spec of a Power BI report on Microsoft Fabric with 55 DAX measures. The lag analysis is shown for what it is: descriptive, not causal (r = 0.36 at one month over the full history; 0.20 at seven months without the pandemic).",
+    },
+    dataSource: "public",
+    period: "2010–2026",
+    tags: ["Next.js", "MapLibre · deck.gl", "Pipeline medallón", "Microsoft Fabric", "DAX"],
+    url: "https://energia-eeuu.vercel.app",
+    shots: [
+      {
+        src: "/perfiles/bi/dashboards/energia-portada.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Portada — la red de petróleo y gas sobre el mapa nocturno, con los indicadores del día",
+          en: "Cover — the oil and gas network over the night map, with today's indicators",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/energia-pulso.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "El pulso hoy — WTI, Henry Hub, inventarios y producción, con su variación",
+          en: "Today's pulse — WTI, Henry Hub, inventories and production, with their change",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/energia-gas.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "La red de gas en movimiento — gasoductos, almacenamiento y consumo por estado",
+          en: "The gas network in motion — pipelines, storage and consumption by state",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/energia-shale.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "La revolución del shale — producción de crudo por estado, mes a mes desde 2005",
+          en: "The shale revolution — crude output by state, month by month since 2005",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/energia-gnl.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "GNL al mundo — exportaciones por terminal y por país de destino",
+          en: "LNG to the world — exports by terminal and destination country",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/energia-planta.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Petróleo y gas en 3D — del pozo a la refinería, con las cifras de cada etapa",
+          en: "Oil and gas in 3D — from well to refinery, with the figures for each stage",
+        },
+      },
+    ],
+  },
+  {
+    id: "plataforma-economica",
+    number: "19",
+    name: {
+      es: "Plataforma Económica Inteligente · Argentina",
+      en: "Smart Economic Platform · Argentina",
+    },
+    tagline: {
+      es: "Monitoreo y econometría de la economía argentina sobre 22 series oficiales (BCRA, INDEC, datos.gob.ar) y 53.000 observaciones: cockpit de coyuntura, comparador de gobiernos que normaliza por PBI en vez de comparar pesos de 2004 con pesos de 2026, VAR con impulso-respuesta, pass-through, nowcasting de inflación y comercio espejo con UN Comtrade. Hallazgo: con cepo, la discrepancia crece con la brecha en las exportaciones (subfacturar no pide permiso) y no en las importaciones. Las lecturas las redacta un LLM que no calcula: cada número se contrasta contra los datos antes de mostrarse.",
+      en: "Monitoring and econometrics of Argentina's economy over 22 official series (BCRA, INDEC, datos.gob.ar) and 53,000 observations: a current-conditions cockpit, a government comparator that normalises by GDP instead of comparing 2004 pesos with 2026 pesos, VAR with impulse responses, pass-through, inflation nowcasting and mirror trade with UN Comtrade. Finding: under capital controls, the discrepancy grows with the FX gap on exports (under-invoicing needs no permit) and not on imports. Readings are written by an LLM that does no maths: every figure is checked against the data before it is shown.",
+    },
+    dataSource: "public",
+    period: "1995–2026",
+    tags: ["Python", "Streamlit", "statsmodels · VAR", "Nowcasting", "LLM verificado"],
+    shots: [
+      {
+        src: "/perfiles/bi/dashboards/pei-cockpit.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Cockpit — inflación, dólar, tasa, actividad, reservas y desempleo, con la tensión cambiaria",
+          en: "Cockpit — inflation, FX, rates, activity, reserves and unemployment, with FX pressure",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/pei-gobiernos.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Comparador de gobiernos — cada indicador por mandato, normalizado por PBI nominal",
+          en: "Government comparator — each indicator by term, normalised by nominal GDP",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/pei-econometria.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Econometría — estacionariedad, cointegración y la especificación que justifica el VAR",
+          en: "Econometrics — stationarity, cointegration and the specification that justifies the VAR",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/pei-espejo.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Comercio espejo — lo que declara Argentina contra lo que declara la contraparte, con ajuste CIF/FOB por país",
+          en: "Mirror trade — what Argentina reports against what its partners report, with country-level CIF/FOB adjustment",
+        },
+      },
+    ],
+  },
+  {
+    id: "agrojuntos",
+    number: "20",
+    name: {
+      es: "AgroJuntos · Mercado de insumos agrícolas del Perú",
+      en: "AgroJuntos · Peru's farm-input market",
+    },
+    tagline: {
+      es: "Cuánto vale el mercado de fertilizantes y fitosanitarios del Perú, dónde está, quién compra y en qué mes, medido sobre fuentes oficiales (MIDAGRI, INEI, SENASA, SUNAT): TAM de US$ 1.734 MM, 156.880 clientes y 45% de la demanda concentrada de setiembre a diciembre. Diecisiete módulos —canasta, precios, territorios, logística, directorio de empresas, comercio exterior— y un atlas en MapLibre con relieve 3D. La exportación medida (US$ 14.790 MM) se concilia contra la cifra oficial de MIDAGRI y se explica la diferencia.",
+      en: "How much Peru's fertiliser and crop-protection market is worth, where it is, who buys and in which month, measured on official sources (MIDAGRI, INEI, SENASA, SUNAT): a US$ 1,734 M TAM, 156,880 customers and 45% of demand concentrated from September to December. Seventeen modules — basket, prices, territories, logistics, company directory, foreign trade — and a MapLibre atlas with 3D terrain. Measured exports (US$ 14,790 M) are reconciled with MIDAGRI's official figure and the gap is explained.",
+    },
+    dataSource: "public",
+    period: "2021–2026",
+    tags: ["Inteligencia de mercado", "MapLibre · PMTiles", "Geoespacial", "Comercio exterior"],
+    url: "https://agrojuntos.vercel.app",
+    shots: [
+      {
+        src: "/perfiles/bi/dashboards/agro-landing.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Portada — el mercado de insumos agrícolas del Perú, medido",
+          en: "Cover — Peru's farm-input market, measured",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/agro-resumen.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Resumen — TAM, SAM, clientes y demanda mes a mes, con el SAM sobre el mapa",
+          en: "Summary — TAM, SAM, customers and month-by-month demand, with the SAM on the map",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/agro-exportacion.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Exportación — lo medido contra lo oficial, y por qué no coinciden",
+          en: "Exports — measured against official, and why they differ",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/agro-mapa.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Atlas comercial — grilla de sectores, zonas de mayor mercado y red vial",
+          en: "Commercial atlas — sector grid, top-market zones and road network",
+        },
+      },
+    ],
+  },
+  {
+    id: "atlas-pba",
+    number: "21",
+    name: {
+      es: "Atlas PBA · Provincia de Buenos Aires",
+      en: "Atlas PBA · Buenos Aires Province",
+    },
+    tagline: {
+      es: "Mapa interactivo de las elecciones de la Provincia de Buenos Aires de 2005 a 2025, con zoom de sección a municipio, circuito y radio censal, cruzado con el Censo 2022, escuelas y salud. Incluye los escenarios de Gobernador 2027 del motor de pronóstico: si se repite octubre de 2025, empate (+0,3 puntos). Probado contra elecciones pasadas, el motor erra 2,7 puntos por municipio.",
+      en: "Interactive map of Buenos Aires Province elections from 2005 to 2025, zooming from section to municipality, circuit and census tract, cross-referenced with the 2022 Census, schools and health. It includes the 2027 governor scenarios from the forecasting engine: if October 2025 repeats, a tie (+0.3 points). Tested against past elections, the engine misses by 2.7 points per municipality.",
+    },
+    dataSource: "public",
+    period: "2005–2027",
+    tags: ["MapLibre", "Electoral", "Censo 2022", "Monte Carlo"],
+    url: "https://atlas-pba.vercel.app",
+    shots: [
+      {
+        src: "/perfiles/bi/dashboards/pba-ganador.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Quién ganó — Gobernador 2023 por municipio, con el resultado provincial",
+          en: "Who won — 2023 governor race by municipality, with the provincial result",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/pba-pronostico.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Pronóstico 2027 — escenarios de Gobernador y diferencia esperada en cada uno",
+          en: "2027 forecast — governor scenarios and the expected margin in each",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/pba-censo.jpg",
+        width: 1600,
+        height: 900,
+        caption: {
+          es: "Censo 2022 — hogares con NBI por municipio, a cruzar con el voto",
+          en: "2022 Census — households with unmet basic needs by municipality, to cross with the vote",
         },
       },
     ],

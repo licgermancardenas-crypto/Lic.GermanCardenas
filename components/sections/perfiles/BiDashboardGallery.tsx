@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Maximize2, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Maximize2, X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import {
   DASHBOARDS,
   dashboardLocale,
@@ -278,6 +278,25 @@ export function BiDashboardGallery({ locale, veda = false }: { locale: string; v
             >
               {d.tagline[lang]}
             </p>
+
+            {d.url && (
+              <a
+                href={d.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 mb-5 min-h-[40px] transition-opacity hover:opacity-80"
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "12px",
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: EMERALD,
+                }}
+              >
+                {lang === "en" ? "View live" : "Ver en vivo"}
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
 
             <div className="flex flex-wrap gap-2 mb-8">
               {d.tags.map((t) => (
