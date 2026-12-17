@@ -1001,6 +1001,68 @@ export const DASHBOARDS: Dashboard[] = [
       },
     ],
   },
+  {
+    id: "walmart",
+    number: "22",
+    name: {
+      es: "Walmart Inc. · Tablero financiero",
+      en: "Walmart Inc. · Financial dashboard",
+    },
+    tagline: {
+      es: "La empresa que más factura en el mundo, trimestre por trimestre: 31 trimestres de 10-Q y 10-K de la SEC (XBRL de EDGAR) y precios de mercado en un informe Power BI de 11 páginas. Estados contables completos, seis unidades de negocio sobre el mapa, flujo de caja libre y retorno al accionista, apalancamiento, vencimientos de deuda, valuación por cuatro métodos y comparables (Costco, Kroger, Target). El proyecto PBIP lo genera un pipeline en Python, y el resumen se reescribe solo con cada filtro. Ejercicio fiscal de Walmart: cierra en enero, por eso el 3T27 es agosto–octubre de 2026. Análisis independiente: Walmart y la chispa son marcas de Walmart Inc.; el logo es una recreación.",
+      en: "The world's largest company by revenue, quarter by quarter: 31 quarters of SEC 10-Q and 10-K filings (EDGAR XBRL) and market prices in an 11-page Power BI report. Full financial statements, six business units on a map, free cash flow and shareholder returns, leverage, debt maturities, valuation by four methods and comparables (Costco, Kroger, Target). A Python pipeline generates the PBIP project, and the summary rewrites itself with every filter. Walmart's fiscal year ends in January, so Q3 FY27 is August–October 2026. Independent analysis: Walmart and the spark are trademarks of Walmart Inc.; the logo is a recreation.",
+    },
+    dataSource: "public",
+    period: "2019–2026",
+    tags: ["Power BI", "PBIP generado por código", "SEC EDGAR · XBRL", "Valuación", "Comparables"],
+    shots: [
+      {
+        src: "/perfiles/bi/dashboards/wmt-portada.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Portada — US$ 745,2 mil M de ingresos en los últimos doce meses, margen operativo de 4,5% y US$ 12,9 mil M de flujo de caja libre",
+          en: "Cover — US$ 745.2 B in trailing-twelve-month revenue, a 4.5% operating margin and US$ 12.9 B of free cash flow",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/wmt-resumen.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Resumen — 3T27: ingresos de US$ 188,8 mil M (+5,2% interanual), resultado operativo +16,0% y a dónde va cada dólar de venta",
+          en: "Summary — Q3 FY27: revenue of US$ 188.8 B (+5.2% year on year), operating income +16.0% and where each sales dollar goes",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/wmt-segmentos.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Segmentos y mapa — Walmart U.S. pesa 66,9% de las ventas; China es la que más crece (+36,4%), con recorrido animado desde 2020",
+          en: "Segments and map — Walmart U.S. is 66.9% of sales; China grows fastest (+36.4%), with an animated path since 2020",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/wmt-unidades.jpg",
+        width: 1600,
+        height: 1500,
+        caption: {
+          es: "Unidades de negocio — las seis, con sus formatos y marcas; el e-commerce ya es el 21% de las ventas (US$ 150,4 mil M)",
+          en: "Business units — all six, with their formats and banners; e-commerce is now 21% of sales (US$ 150.4 B)",
+        },
+      },
+      {
+        src: "/perfiles/bi/dashboards/wmt-caja.jpg",
+        width: 1600,
+        height: 1000,
+        caption: {
+          es: "Caja, deuda y valuación — deuda neta de 1,0x el EBITDA, vencimientos por año, valor por acción según cuatro métodos contra US$ 119,77 de mercado",
+          en: "Cash, debt and valuation — net debt at 1.0x EBITDA, maturities by year, value per share by four methods against a US$ 119.77 market price",
+        },
+      },
+    ],
+  },
 ];
 
 /** Tableros web (no Power BI). El resto de la galería es Power BI. */
@@ -1025,6 +1087,7 @@ export function dashboardKind(d: Dashboard): DashboardKind {
  */
 const DISPLAY_ORDER = [
   "coca-cola",
+  "walmart",
   "energia-eeuu",
   "ypf",
   "plataforma-economica",

@@ -19,7 +19,7 @@ const COPY = {
   es: {
     eyebrow: "Power BI y web · Galería de tableros",
     title: "Dashboards en producción",
-    lead: "Quince tableros de Power BI y seis tableros web —inteligencia de mercado, energía, macroeconomía, electoral y ecommerce—, construidos sobre datos reales de operación, estados financieros presentados ante la SEC y fuentes públicas de Argentina, Brasil, Ecuador, España, Perú y EE.UU.; el de ecommerce usa datos sintéticos y está marcado como tal. Cada uno resuelve una pregunta de negocio concreta: dónde se pierde margen, qué se cobró de más, qué mercado se está enfriando.",
+    lead: "Dieciséis tableros de Power BI y seis tableros web —inteligencia de mercado, energía, macroeconomía, electoral y ecommerce—, construidos sobre datos reales de operación, estados financieros presentados ante la SEC y fuentes públicas de Argentina, Brasil, Ecuador, España, Perú y EE.UU.; el de ecommerce usa datos sintéticos y está marcado como tal. Cada uno resuelve una pregunta de negocio concreta: dónde se pierde margen, qué se cobró de más, qué mercado se está enfriando.",
     note: "Las capturas se muestran a su tamaño nativo, sin escalar ni recortar. Hacé clic en cualquiera para abrirla a 1:1.",
     back: "Volver a Corporate BI",
     stats: [
@@ -30,13 +30,13 @@ const COPY = {
     meta: {
       title: "Dashboards Power BI — Germán Cárdenas",
       description:
-        "Galería de 21 dashboards en producción, en Power BI y web: Coca-Cola sobre sus estados ante la SEC, petróleo y gas de EE.UU., macroeconomía argentina, insumos agrícolas del Perú, elecciones de la Provincia de Buenos Aires, ecommerce en Mercado Libre, alcaldías de Ecuador, generales de España, gobernador de California, balotaje de Brasil, YPF y Vaca Muerta, puntualidad aérea de EE.UU., mercado yerbatero, exportaciones argentinas, patentamientos, conciliación de cobros con tarjeta, retail, mayorista y farmacia.",
+        "Galería de 22 dashboards en producción, en Power BI y web: Coca-Cola y Walmart sobre sus estados ante la SEC, petróleo y gas de EE.UU., macroeconomía argentina, insumos agrícolas del Perú, elecciones de la Provincia de Buenos Aires, ecommerce en Mercado Libre, alcaldías de Ecuador, generales de España, gobernador de California, balotaje de Brasil, YPF y Vaca Muerta, puntualidad aérea de EE.UU., mercado yerbatero, exportaciones argentinas, patentamientos, conciliación de cobros con tarjeta, retail, mayorista y farmacia.",
     },
   },
   en: {
     eyebrow: "Power BI & web · Dashboard gallery",
     title: "Dashboards in production",
-    lead: "Fifteen Power BI dashboards and six web dashboards — market intelligence, energy, macroeconomics, elections and ecommerce — built on real operating data, SEC financial filings and open data from Argentina, Brazil, Ecuador, Spain, Peru and the US; the ecommerce one uses synthetic data and is labelled as such. Each one answers a concrete business question: where margin leaks, what was over-collected, which market is cooling down.",
+    lead: "Sixteen Power BI dashboards and six web dashboards — market intelligence, energy, macroeconomics, elections and ecommerce — built on real operating data, SEC financial filings and open data from Argentina, Brazil, Ecuador, Spain, Peru and the US; the ecommerce one uses synthetic data and is labelled as such. Each one answers a concrete business question: where margin leaks, what was over-collected, which market is cooling down.",
     note: "Screenshots are shown at their native size, never upscaled or cropped. Click any of them to open it at 1:1.",
     back: "Back to Corporate BI",
     stats: [
@@ -47,7 +47,7 @@ const COPY = {
     meta: {
       title: "Power BI Dashboards — Germán Cárdenas",
       description:
-        "A gallery of 21 production dashboards, in Power BI and on the web: Coca-Cola from its SEC filings, US oil and gas, Argentine macroeconomics, Peru's farm inputs, Buenos Aires Province elections, Mercado Libre ecommerce, Ecuador's mayoral races, Spain's general election, California's governor race, Brazil's runoff, YPF and Vaca Muerta, US airline punctuality, yerba mate market, Argentine exports, vehicle registrations, card settlement reconciliation, retail, wholesale and pharmacy.",
+        "A gallery of 22 production dashboards, in Power BI and on the web: Coca-Cola and Walmart from their SEC filings, US oil and gas, Argentine macroeconomics, Peru's farm inputs, Buenos Aires Province elections, Mercado Libre ecommerce, Ecuador's mayoral races, Spain's general election, California's governor race, Brazil's runoff, YPF and Vaca Muerta, US airline punctuality, yerba mate market, Argentine exports, vehicle registrations, card settlement reconciliation, retail, wholesale and pharmacy.",
     },
   },
 };
